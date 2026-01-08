@@ -1,13 +1,15 @@
 {
-  "name": "ghl-marketplace-app-template",
+  "name": "ghl-cardnet-payment-integration",
   "version": "1.0.0",
-  "description": "A boilerplate for creating GHL marketplace apps",
+  "description": "GoHighLevel Marketplace App - Cardnet Dominicana Payment Integration with 3DS Security",
   "main": "src/index.ts",
   "scripts": {
-    "build": "npx tsc && npm run build-ui && mkdir -p ./dist/ui/dist && cp -r ./src/ui/dist ./dist/ui",
+    "build": "npx tsc && npm run build-ui && npm run copy-assets",
     "build-ui": "cd src/ui && npm i && npm run build && cd ../../",
+    "copy-assets": "mkdir -p ./dist/ui/dist && cp -r ./src/ui/dist ./dist/ui && cp ./src/*.html ./dist/",
     "start": "node dist/index.js",
-    "dev": "npm run build-ui && ts-node-dev src/index.ts"
+    "dev": "npm run copy-html && ts-node-dev src/index.ts",
+    "copy-html": "mkdir -p ./dist && cp ./src/*.html ./dist/ 2>/dev/null || true"
   },
   "repository": {
     "type": "git",
@@ -29,12 +31,14 @@
     "crypto-js": "^4.1.1",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
+    "qs": "^6.11.2",
     "vue": "^3.3.4"
   },
   "devDependencies": {
     "@types/crypto-js": "^4.1.2",
     "@types/express": "^4.17.18",
     "@types/node": "^20.8.2",
+    "@types/qs": "^6.9.10",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.2.2"
   }

@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuracion Cardnet - GoHighLevel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f3f4f6;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      color: white;
+      padding: 32px;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-icon {
+      width: 64px;
+      height: 64px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    .main-content {
+      background: white;
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-bar {
+      padding: 16px 24px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+
+    .status-dot.connected {
+      background: #22c55e;
+    }
+
+    .status-text {
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .section {
+      padding: 24px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title svg {
+      width: 20px;
+      height: 20px;
+      color: #6b7280;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 0;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .form-group label .required {
+      color: #ef4444;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .form-group .help-text {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-size: 14px;
+      color: #374151;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+
+    .security-info {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .security-info svg {
+      width: 24px;
+      height: 24px;
+      color: #d97706;
+      flex-shrink: 0;
+    }
+
+    .security-info-content h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .security-info-content p {
+      font-size: 13px;
+      color: #a16207;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: white;
+    }
+
+    .btn-success:hover {
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1px solid #d1d5db;
+      color: #374151;
+    }
+
+    .btn-outline:hover {
+      background: #f9fafb;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+
+    .alert-success {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #16a34a;
+    }
+
+    .alert-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+    }
+
+    .alert svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .loading::before {
+      content: '';
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .instructions {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .instructions h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0369a1;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .instructions ol {
+      margin-left: 24px;
+      color: #0c4a6e;
+      font-size: 14px;
+    }
+
+    .instructions li {
+      margin-bottom: 8px;
+    }
+
+    .instructions a {
+      color: #0369a1;
+      text-decoration: underline;
+    }
+
+    .test-mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      background: #fef3c7;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #92400e;
+    }
+
+    .endpoints-info {
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .endpoints-info p {
+      margin-bottom: 8px;
+      color: #374151;
+    }
+
+    .endpoints-info code {
+      background: #e5e7eb;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #1f2937;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+
+      .btn-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#1e40af" width="40" height="40">
+          <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+          <rect x="2" y="10" width="20" height="4" fill="#fbbf24"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Cardnet Dominicana</h1>
+        <p>Configure su integracion de pagos con Cardnet</p>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="status-bar">
+        <div class="status-indicator">
+          <div class="status-dot" id="statusDot"></div>
+          <span class="status-text" id="statusText">No configurado</span>
+        </div>
+        <span class="test-mode-badge" id="testModeBadge" style="display: none;">
+          Modo de prueba
+        </span>
+      </div>
+
+      <div class="section">
+        <div class="alert alert-success" id="successAlert">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span id="successMessage"></span>
+        </div>
+
+        <div class="alert alert-error" id="errorAlert">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+          </svg>
+          <span id="errorMessage"></span>
+        </div>
+
+        <div class="section-title">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          Credenciales del Comercio
+        </div>
+
+        <div class="security-info">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+          </svg>
+          <div class="security-info-content">
+            <h4>Importante: Seguridad de credenciales</h4>
+            <p>Las credenciales de Cardnet son proporcionadas por su banco o directamente por Cardnet. No comparta esta informacion con terceros.</p>
+          </div>
+        </div>
+
+        <form id="configForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="merchantNumber">Numero de Afiliado <span class="required">*</span></label>
+              <input type="text" id="merchantNumber" placeholder="123456789012345" maxlength="15" required>
+              <span class="help-text">15 caracteres, asignado por el banco</span>
+            </div>
+
+            <div class="form-group">
+              <label for="merchantTerminal">Numero de Terminal <span class="required">*</span></label>
+              <input type="text" id="merchantTerminal" placeholder="123456789012" maxlength="12" required>
+              <span class="help-text">12 caracteres, asignado por EverTec</span>
+            </div>
+
+            <div class="form-group">
+              <label for="merchantType">Codigo MCC</label>
+              <input type="text" id="merchantType" placeholder="5999" maxlength="4" value="5999">
+              <span class="help-text">Codigo de categoria del comercio</span>
+            </div>
+
+            <div class="form-group">
+              <label for="acquiringInstitutionCode">Codigo Institucion</label>
+              <input type="text" id="acquiringInstitutionCode" placeholder="349" value="349">
+              <span class="help-text">Codigo de institucion adquiriente</span>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="merchantName">Nombre del Comercio <span class="required">*</span></label>
+              <input type="text" id="merchantName" placeholder="Mi Negocio" maxlength="40" required>
+              <span class="help-text">Nombre que aparecera en los estados de cuenta (max 40 caracteres)</span>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="apiKey">API Key (para verificacion)</label>
+              <input type="password" id="apiKey" placeholder="sk_live_xxxxxxxx">
+              <span class="help-text">Clave para validar llamadas de GoHighLevel</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px;">
+            <div class="section-title">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+              Seguridad 3D Secure
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="force3DSThreshold">Umbral para 3DS (centavos)</label>
+                <input type="number" id="force3DSThreshold" value="10000" min="0">
+                <span class="help-text">Montos >= a este valor usaran 3DS (10000 = $100)</span>
+              </div>
+
+              <div class="form-group">
+                <div class="checkbox-group" style="margin-top: 24px;">
+                  <input type="checkbox" id="force3DS" checked>
+                  <label for="force3DS">Forzar 3DS para todas las transacciones</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px;">
+            <div class="section-title">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+              </svg>
+              Modo de Operacion
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="isTestMode" checked>
+              <label for="isTestMode">Modo de prueba (sandbox) - No se procesan pagos reales</label>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary" id="saveBtn">
+              Guardar Configuracion
+            </button>
+            <button type="button" class="btn btn-success" id="validateBtn">
+              Validar Credenciales
+            </button>
+            <button type="button" class="btn btn-danger" id="disconnectBtn" style="display: none;">
+              Desconectar
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Informacion de Endpoints
+        </div>
+
+        <div class="endpoints-info">
+          <p><strong>Query URL:</strong> <code id="queryUrl"></code></p>
+          <p><strong>Payments URL:</strong> <code id="paymentsUrl"></code></p>
+          <p><strong>Webhook URL:</strong> <code id="webhookUrl"></code></p>
+        </div>
+
+        <p style="font-size: 13px; color: #6b7280; margin-top: 12px;">
+          Usa estos URLs al configurar tu aplicacion en el Marketplace de GoHighLevel.
+        </p>
+      </div>
+
+      <div class="section">
+        <div class="instructions">
+          <h4>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            Como obtener sus credenciales de Cardnet
+          </h4>
+          <ol>
+            <li>Contacte al equipo comercial de Cardnet en <a href="mailto:desarrollo@cardnet.com.do">desarrollo@cardnet.com.do</a></li>
+            <li>Solicite acceso al portal de desarrolladores en <a href="https://developers.cardnet.com.do" target="_blank">developers.cardnet.com.do</a></li>
+            <li>Proporcione los datos de su comercio y obtenga sus credenciales de prueba</li>
+            <li>Una vez aprobado, recibira su Numero de Afiliado y Terminal para produccion</li>
+            <li>Ingrese las credenciales en este formulario y guarde la configuracion</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Current location ID (from SSO)
+    let currentLocationId = null;
+
+    // DOM elements
+    const configForm = document.getElementById('configForm');
+    const saveBtn = document.getElementById('saveBtn');
+    const validateBtn = document.getElementById('validateBtn');
+    const disconnectBtn = document.getElementById('disconnectBtn');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const testModeBadge = document.getElementById('testModeBadge');
+    const successAlert = document.getElementById('successAlert');
+    const errorAlert = document.getElementById('errorAlert');
+    const successMessage = document.getElementById('successMessage');
+    const errorMessage = document.getElementById('errorMessage');
+
+    // Get base URL
+    const baseUrl = window.location.origin;
+
+    // Set endpoint URLs
+    document.getElementById('queryUrl').textContent = `${baseUrl}/api/payments/query`;
+    document.getElementById('paymentsUrl').textContent = `${baseUrl}/checkout`;
+    document.getElementById('webhookUrl').textContent = `${baseUrl}/webhooks/cardnet`;
+
+    // Show success message
+    function showSuccess(message) {
+      successMessage.textContent = message;
+      successAlert.classList.add('show');
+      errorAlert.classList.remove('show');
+      setTimeout(() => successAlert.classList.remove('show'), 5000);
+    }
+
+    // Show error message
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorAlert.classList.add('show');
+      successAlert.classList.remove('show');
+      setTimeout(() => errorAlert.classList.remove('show'), 5000);
+    }
+
+    // Update status display
+    function updateStatus(isConnected, isTestMode = false) {
+      if (isConnected) {
+        statusDot.classList.add('connected');
+        statusText.textContent = 'Conectado';
+        disconnectBtn.style.display = 'inline-flex';
+      } else {
+        statusDot.classList.remove('connected');
+        statusText.textContent = 'No configurado';
+        disconnectBtn.style.display = 'none';
+      }
+
+      testModeBadge.style.display = isTestMode ? 'inline-flex' : 'none';
+    }
+
+    // Load existing configuration
+    async function loadConfiguration() {
+      if (!currentLocationId) return;
+
+      try {
+        const response = await fetch(`/api/cardnet/config/${currentLocationId}`);
+        const data = await response.json();
+
+        if (data.configured) {
+          // Pre-fill form with masked values
+          document.getElementById('merchantNumber').placeholder = data.merchantNumber;
+          document.getElementById('merchantTerminal').placeholder = data.merchantTerminal;
+          document.getElementById('merchantName').value = data.merchantName || '';
+          document.getElementById('isTestMode').checked = data.isTestMode;
+          document.getElementById('force3DS').checked = data.force3DS;
+          document.getElementById('force3DSThreshold').value = data.force3DSThreshold || 10000;
+
+          updateStatus(true, data.isTestMode);
+        } else {
+          updateStatus(false);
+        }
+      } catch (error) {
+        console.error('[Settings] Error loading config:', error);
+      }
+    }
+
+    // Save configuration
+    async function saveConfiguration(e) {
+      e.preventDefault();
+
+      if (!currentLocationId) {
+        showError('No se pudo obtener el ID de ubicacion. Intente recargar la pagina.');
+        return;
+      }
+
+      const merchantNumber = document.getElementById('merchantNumber').value;
+      const merchantTerminal = document.getElementById('merchantTerminal').value;
+
+      if (!merchantNumber || !merchantTerminal) {
+        showError('Por favor complete los campos obligatorios');
+        return;
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span class="loading">Guardando...</span>';
+
+      try {
+        const response = await fetch('/api/cardnet/config', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            locationId: currentLocationId,
+            merchantNumber,
+            merchantTerminal,
+            merchantType: document.getElementById('merchantType').value || '5999',
+            merchantName: document.getElementById('merchantName').value,
+            acquiringInstitutionCode: document.getElementById('acquiringInstitutionCode').value || '349',
+            apiKey: document.getElementById('apiKey').value,
+            isTestMode: document.getElementById('isTestMode').checked,
+            force3DS: document.getElementById('force3DS').checked,
+            force3DSThreshold: parseInt(document.getElementById('force3DSThreshold').value) || 10000
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          showSuccess('Configuracion guardada exitosamente');
+          updateStatus(true, document.getElementById('isTestMode').checked);
+        } else {
+          throw new Error(data.error || 'Error al guardar la configuracion');
+        }
+      } catch (error) {
+        showError(error.message);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = 'Guardar Configuracion';
+      }
+    }
+
+    // Validate credentials
+    async function validateCredentials() {
+      if (!currentLocationId) {
+        showError('No se pudo obtener el ID de ubicacion');
+        return;
+      }
+
+      validateBtn.disabled = true;
+      validateBtn.innerHTML = '<span class="loading">Validando...</span>';
+
+      try {
+        const response = await fetch('/api/cardnet/validate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ locationId: currentLocationId })
+        });
+
+        const data = await response.json();
+
+        if (data.valid) {
+          showSuccess('Credenciales validadas correctamente');
+        } else {
+          showError(data.message || 'Las credenciales no son validas');
+        }
+      } catch (error) {
+        showError('Error al validar las credenciales');
+      } finally {
+        validateBtn.disabled = false;
+        validateBtn.innerHTML = 'Validar Credenciales';
+      }
+    }
+
+    // Disconnect (delete configuration)
+    async function disconnect() {
+      if (!currentLocationId) return;
+
+      if (!confirm('Esta seguro de que desea desconectar Cardnet? Esto eliminara su configuracion.')) {
+        return;
+      }
+
+      disconnectBtn.disabled = true;
+
+      try {
+        const response = await fetch(`/api/cardnet/config/${currentLocationId}`, {
+          method: 'DELETE'
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showSuccess('Configuracion eliminada');
+          updateStatus(false);
+          configForm.reset();
+        } else {
+          throw new Error(data.message || 'Error al desconectar');
+        }
+      } catch (error) {
+        showError(error.message);
+      } finally {
+        disconnectBtn.disabled = false;
+      }
+    }
+
+    // Get user data from GHL SSO
+    async function getUserData() {
+      return new Promise((resolve) => {
+        // Send request to parent window
+        window.parent.postMessage({ message: 'REQUEST_USER_DATA' }, '*');
+
+        // Listen for response
+        const handler = async (event) => {
+          if (event.data.message === 'REQUEST_USER_DATA_RESPONSE') {
+            window.removeEventListener('message', handler);
+
+            try {
+              // Decrypt SSO data
+              const response = await fetch('/decrypt-sso', {
+                method: 'POST',
+                headers: {
+                  'Accept': 'application/json',
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ key: event.data.payload })
+              });
+
+              const data = await response.json();
+              resolve(data);
+            } catch (error) {
+              console.error('[Settings] SSO decrypt error:', error);
+              resolve(null);
+            }
+          }
+        };
+
+        window.addEventListener('message', handler);
+
+        // Timeout fallback
+        setTimeout(() => {
+          window.removeEventListener('message', handler);
+          resolve(null);
+        }, 5000);
+      });
+    }
+
+    // Initialize
+    async function init() {
+      // Get user data from SSO
+      const userData = await getUserData();
+
+      if (userData && userData.locationId) {
+        currentLocationId = userData.locationId;
+        console.log('[Settings] Location ID:', currentLocationId);
+        await loadConfiguration();
+      } else {
+        // For testing without SSO, use a default location ID
+        currentLocationId = 'test_location_123';
+        console.log('[Settings] Using test location ID');
+      }
+    }
+
+    // Event listeners
+    configForm.addEventListener('submit', saveConfiguration);
+    validateBtn.addEventListener('click', validateCredentials);
+    disconnectBtn.addEventListener('click', disconnect);
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
